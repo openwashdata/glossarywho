@@ -35,6 +35,173 @@ knitr::opts_chunk$set(
 
 The goal of glossarywho is to provide data from the [WHO Glossary](https://www.who.int/publications/i/item/9789240105485) in a tidy format. Access definitions by themes [here](https://openwashdata.github.io/glossarywho/articles/Themes.html) or use the search bar at the top of the page.
 
+```{r term-map, echo=FALSE, message=FALSE, warning=FALSE, results="asis"}
+# The map of the glossary: one square per term, grouped by thematic area.
+# A light and a dark picture for this page, and an interactive page for the
+# website, where a square opens the definition. Colours and font come from
+# _brand.yml.
+library(dplyr)
+library(ggplot2)
+
+columns <- 29
+brand <- brand.yml::read_brand_yml("_brand.yml")
+colour <- \(name) brand$color$palette[[name]]
+font <- brand$typography$base$family
+site <- "https://openwashdata.github.io/glossarywho/articles/"
+
+terms <- glossarywho::themes |>
+  rename(area = `Thematic Area`) |>
+  left_join(glossarywho::definitions, by = "Term") |>
+  add_count(area, name = "total") |>
+  arrange(desc(total), area, tolower(Term)) |>
+  mutate(area = forcats::fct_inorder(area)) |>
+  group_by(area) |>
+  mutate(
+    column = (row_number() - 1) %% columns + 1,
+    line = (row_number() - 1) %/% columns
+  ) |>
+  ungroup()
+
+areas <- terms |>
+  summarise(total = n(), lines = max(line) + 1, .by = area) |>
+  mutate(top = -(cumsum(lines + 1.75) - (lines + 1.75)))
+
+terms <- terms |>
+  left_join(select(areas, area, top), by = "area") |>
+  mutate(
+    y = top - 1.2 - line,
+    page = paste0(site, vapply(
+      gsub("/", " or ", Term, fixed = TRUE), utils::URLencode, "",
+      reserved = TRUE
+    ), ".html"),
+    tooltip = htmltools::htmlEscape(paste0(
+      Term, "\n", vapply(
+        Description, \(x) paste(strwrap(x, 60), collapse = "\n"), ""
+      )
+    )),
+    onclick = paste0('window.open("', page, '")')
+  )
+
+share <- areas$total[1] / nrow(terms)
+stopifnot(share > 1 / 4, share < 1 / 3)
+
+term_map <- function(theme, base_size = 14) {
+  dark <- theme == "dark"
+  text_colour <- if (dark) colour("paper") else colour("ink")
+  title_colour <- if (dark) colour("owd_purple_light") else colour("owd_purple")
+  first <- if (dark) colour("chart_1_light") else colour("chart_1")
+  other <- if (dark) "#7d627d" else colour("owd_purple_light")
+
+  ggplot(terms) +
+    ggiraph::geom_tile_interactive(
+      aes(column, y, tooltip = tooltip, data_id = Term, onclick = onclick,
+          fill = area == levels(area)[1]),
+      width = 0.86, height = 0.86
+    ) +
+    geom_text(
+      data = areas, aes(0.57, top, label = area), hjust = 0,
+      fontface = "bold", size = base_size / 3.4, family = font,
+      colour = text_colour
+    ) +
+    geom_text(
+      data = areas, aes(columns + 0.43, top, label = paste(total, "terms")),
+      hjust = 1, size = base_size / 3.4, family = font, colour = text_colour
+    ) +
+    scale_fill_manual(values = c(`TRUE` = first, `FALSE` = other)) +
+    coord_equal(expand = FALSE, clip = "off") +
+    labs(
+      title = "More than one in four terms\nin the WHO glossary is about statistics",
+      subtitle = paste0(
+        "The ", nrow(terms), " terms by thematic area. One square is one term."
+      )
+    ) +
+    theme_void(base_size = base_size, base_family = font) +
+    theme(
+      text = element_text(colour = text_colour),
+      legend.position = "none",
+      plot.title = element_text(face = "bold", colour = title_colour,
+                                size = rel(1.3), lineheight = 1.05),
+      plot.title.position = "plot",
+      plot.subtitle = element_text(margin = margin(6, 0, 16, 0)),
+      plot.margin = margin(6, 4, 6, 4),
+      plot.background = element_rect(fill = "transparent", colour = NA)
+    )
+}
+
+height <- 7.4
+for (theme in c("light", "dark")) {
+  ragg::agg_png(
+    paste0("man/figures/README-term-map-", theme, ".png"),
+    width = 6.5, height = height, units = "in", res = 192,
+    background = "transparent"
+  )
+  print(term_map(theme))
+  invisible(dev.off())
+}
+
+map_alt <- paste0(
+  "Map of the ", nrow(terms), " terms of the WHO glossary, one square per ",
+  "term, grouped by thematic area. ",
+  paste0(areas$area, " ", areas$total, collapse = ", "), "."
+)
+cat(
+  '<a href="https://openwashdata.github.io/glossarywho/term-map.html">',
+  "<picture>",
+  '<source media="(prefers-color-scheme: dark)" srcset="man/figures/README-term-map-dark.png">',
+  paste0('<img src="man/figures/README-term-map-light.png" width="100%" alt="', map_alt, '">'),
+  "</picture>",
+  "</a>",
+  sep = "\n"
+)
+```
+
+```{r term-map-page, echo=FALSE, message=FALSE, warning=FALSE}
+widget <- ggiraph::girafe(
+  ggobj = term_map("light"), width_svg = 6.5, height_svg = height,
+  bg = "transparent",
+  check_fonts_dependencies = FALSE,
+  options = list(
+    ggiraph::opts_hover(css = paste0("fill:", colour("owd_orange"), ";cursor:pointer;")),
+    ggiraph::opts_selection(type = "none"),
+    ggiraph::opts_tooltip(css = paste0(
+      "background:#1e1e1e;color:#f4f4f4;padding:8px 10px;border-radius:4px;",
+      "font-size:14px;font-family:sans-serif;white-space:pre-line;"
+    )),
+    ggiraph::opts_toolbar(saveaspng = FALSE),
+    ggiraph::opts_sizing(rescale = TRUE, width = 1)
+  )
+)
+# The page carries the brand font, so it asks no other server for it.
+fonts <- systemfonts::system_fonts() |>
+  filter(family == font, style %in% c("Regular", "Bold"))
+font_dir <- file.path(tempdir(), "brand-font")
+dir.create(font_dir, showWarnings = FALSE)
+invisible(file.copy(fonts$path, font_dir, overwrite = TRUE))
+writeLines(
+  sprintf(
+    "@font-face { font-family: '%s'; font-weight: %s; src: url('%s'); }",
+    font, ifelse(fonts$style == "Bold", "700", "400"), basename(fonts$path)
+  ),
+  file.path(font_dir, "font.css")
+)
+widget$dependencies <- c(
+  Filter(\(d) !grepl("^liberation", d$name), widget$dependencies),
+  list(htmltools::htmlDependency(
+    "brand-font", "1.0.0", src = font_dir, stylesheet = "font.css",
+    all_files = TRUE
+  ))
+)
+page <- file.path(normalizePath("pkgdown/assets"), "term-map.html")
+htmlwidgets::saveWidget(
+  widget, page, selfcontained = FALSE, libdir = "term-map-lib",
+  background = colour("paper"), title = "Map of the WHO glossary"
+)
+```
+
+The [map on the website](https://openwashdata.github.io/glossarywho/term-map.html)
+shows the term and its definition when you point at a square. A click opens the
+page of the term.
+
 ## Installation
 
 You can install the development version of glossarywho from
@@ -128,57 +295,19 @@ readr::read_csv("data-raw/dictionary.csv") |>
 
 ## Example
 
-```{r}
-library(glossarywho)
-library(ggplot2)
-library(tidyverse)
-# Plot a bar chart of count of definitions by thematic areas 
-themes |> 
-  count(`Thematic Area`) |> 
-  ggplot2::ggplot(aes(x = fct_reorder(`Thematic Area`, n), y = n)) +
-  geom_col(fill = "skyblue") +
-  coord_flip() +
-  labs(title = "Count of definitions by thematic areas",
-       x = "Thematic area",
-       y = "Count") +
-  theme_minimal() +
-  theme(axis.text.y = element_text(size = 8)) +
-  theme(panel.grid.major.y = element_blank(),
-         panel.grid.minor.y = element_blank())
+Every term in `themes` has its definition in `definitions`, so the two tables
+can be joined. This shows three terms on the quality of care.
 
+```{r, message=FALSE}
+library(dplyr)
+
+themes |>
+  filter(`Thematic Area` == "Quality of Care measurement") |>
+  left_join(definitions, by = "Term") |>
+  select(Term, Description) |>
+  head(3) |>
+  knitr::kable()
 ```
-
-```{r}
-# Wordcloud of most common words from definitions
-library(wordcloud)
-library(tm)
-
-# Create a corpus
-corpus <- Corpus(VectorSource(definitions$Description))
-
-# Clean the corpus
-corpus <- tm_map(corpus, content_transformer(tolower))
-corpus <- tm_map(corpus, removePunctuation)
-corpus <- tm_map(corpus, removeNumbers)
-corpus <- tm_map(corpus, removeWords, stopwords("en"))
-corpus <- tm_map(corpus, stripWhitespace)
-
-# Create a document term matrix
-dtm <- DocumentTermMatrix(corpus)
-
-# Count each word
-word_count <- sort(colSums(as.matrix(dtm)), decreasing = TRUE)
-
-# Create a wordcloud
-set.seed(1)
-wordcloud(words = names(word_count),
-          freq = word_count,
-          min.freq = 1,
-          max.words = 100,
-          random.order = FALSE,
-          colors = brewer.pal(8, "Dark2"))
-```
-
 
 ## License
 

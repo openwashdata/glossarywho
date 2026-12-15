@@ -4,7 +4,7 @@
 * 16 terms that were missing or cut short in the R data are added or completed, among them "Administrative area", "Compliance", "Geospatial data" and "Reliability of data". Rows that held only a part of an entry are joined with the entry they belong to (#5).
 * Every definition is checked against the text of the WHO publication. Page letters, double spaces and parts of the next entry are removed (#5).
 * The terms in `themes` are written as in `definitions`, so the two tables can be joined without a loss. Every definition has at least one thematic area (#5).
-* README: the axis labels of the bar chart are no longer swapped, and the word sizes in the word cloud match the word counts.
+* README: a map of the glossary, one square per term, replaces the bar chart and the word cloud, in which the axis labels were swapped and the word sizes did not match the word counts. On the website a square opens the page of its term.
 * CITATION.cff and inst/CITATION carry the Zenodo concept DOI and declare the work as a dataset; DESCRIPTION has keywords and the spatial and temporal coverage.
 
 # glossarywho 1.0.1
