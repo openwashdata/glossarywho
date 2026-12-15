@@ -1,6 +1,6 @@
 
 bibentry(bibtype = "Misc",
-         key = "dubey_etall:2025",
+         key = "dubey_etall:2026",
          title = "glossarywho: WHO Glossary",
          author = c(person(given = "Yash",
                            family = "Dubey",
@@ -10,9 +10,9 @@ bibentry(bibtype = "Misc",
                            family = "Schöbitz",
                            email = "lschoebitz@ethz.ch",
                            comment = c(ORCID = "0000-0003-2196-5015"))),
-         year = "2025",
+         year = "2026",
          doi = "10.5281/zenodo.14754016",
          url = "https://openwashdata.github.io/glossarywho/",
          abstract = "This package provides access to a tidy version of the WHO Glossary (https://www.who.int/publications/i/item/9789240105485) and thematic areas for each term.",
          keywords = "open data,washdata,glossary,health data,health statistics,public health indicators,data governance,WHO",
-         version = "1.0.2")
+         version = "1.1.0")

@@ -1,8 +1,8 @@
 ---
-title: "Usefulness or Utility"
+title: "Usefulness/Utility"
 output: rmarkdown::html_document
 ---
 
-# Usefulness or Utility
+# Usefulness/Utility
 
-If the indicator is useful for programme  improvement and policy issues (60).
+If the indicator is useful for programme improvement and policy issues (60).

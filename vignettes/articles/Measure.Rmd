@@ -5,4 +5,4 @@ output: rmarkdown::html_document
 
 # Measure
 
-A standard unit used to express the  size,  amount, or degree of something (23).
+A standard unit used to express the size, amount, or degree of something (23).

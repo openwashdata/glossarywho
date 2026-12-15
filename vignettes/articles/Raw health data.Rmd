@@ -5,4 +5,4 @@ output: rmarkdown::html_document
 
 # Raw health data
 
-Measurements derived from primary data collection with no adjustments or  corrections (23,80).
+Measurements derived from primary data collection with no adjustments or corrections (23,80).

@@ -139,8 +139,8 @@ themes |>
   geom_col(fill = "skyblue") +
   coord_flip() +
   labs(title = "Count of definitions by thematic areas",
-       x = "Count",
-       y = "Thematic area") +
+       x = "Thematic area",
+       y = "Count") +
   theme_minimal() +
   theme(axis.text.y = element_text(size = 8)) +
   theme(panel.grid.major.y = element_blank(),
@@ -166,9 +166,13 @@ corpus <- tm_map(corpus, stripWhitespace)
 # Create a document term matrix
 dtm <- DocumentTermMatrix(corpus)
 
+# Count each word
+word_count <- sort(colSums(as.matrix(dtm)), decreasing = TRUE)
+
 # Create a wordcloud
-wordcloud(words = names(sort(colSums(as.matrix(dtm)), decreasing = TRUE)),
-          freq = colSums(as.matrix(dtm)),
+set.seed(1)
+wordcloud(words = names(word_count),
+          freq = word_count,
           min.freq = 1,
           max.words = 100,
           random.order = FALSE,
