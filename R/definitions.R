@@ -2,7 +2,7 @@
 #'
 #' This datasets contains all terms and their definitions as defined in the WHO Glossary.
 #'
-#' @format A tibble with 207 rows and 2 variables
+#' @format A tibble with 217 rows and 2 variables
 #' \describe{
 #'   \item{Term}{Term in the Glossary}
 #'   \item{Description}{Description of the term}

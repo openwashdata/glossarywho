@@ -8,7 +8,7 @@ message: 'To cite package "glossarywho" in publications use:'
 type: dataset
 license: CC-BY-4.0
 title: 'glossarywho: WHO Glossary'
-version: 1.0.2
+version: 1.1.0
 doi: 10.5281/zenodo.14754016
 abstract: This package provides access to a tidy version of the WHO Glossary (https://www.who.int/publications/i/item/9789240105485)
   and thematic areas for each term.
@@ -23,7 +23,7 @@ authors:
   orcid: https://orcid.org/0000-0003-2196-5015
 repository-code: https://github.com/openwashdata/glossarywho
 url: https://openwashdata.github.io/glossarywho/
-date-released: '2025-01-28'
+date-released: '2026-12-15'
 contact:
 - family-names: Schöbitz
   given-names: Lars

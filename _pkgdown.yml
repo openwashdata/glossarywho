@@ -121,9 +121,7 @@ articles:
   - articles/Data
   - articles/Death registration data
   - articles/Death registration desk
-  - articles/Delineated geographical areas within
   - articles/Denominator
-  - articles/Descriptive  cross-sectional
   - articles/Descriptive analysis
   - articles/Digital health
   - articles/Disability adjusted life years (DALYs)
@@ -151,7 +149,6 @@ articles:
   - articles/Global health estimates
   - articles/Global Health Observatory
   - articles/Gold standard
-  - articles/Government agency or institution
   - articles/Granularity
   - articles/Health and demographic surveillance system
   - articles/Health data
@@ -173,7 +170,6 @@ articles:
   - articles/Incidence rate
   - articles/Indicator classification
   - articles/Indicator definition
-  - articles/Indicator-based surveillance commonly
   - articles/Indicator-based surveillance
   - articles/Individual health record
   - articles/Input indicator
@@ -279,7 +275,7 @@ articles:
   - articles/Uncertainty measure
   - articles/Unit of measure
   - articles/Usefulness or Utility
-  - articles/Understandable or simplicty
+  - articles/Understandable or Simplicity
   - articles/Validity
   - articles/Verbal autopsy
   - articles/Vital event
@@ -297,3 +293,9 @@ footer:
   components:
     publisher: Published by [openwashdata](https://openwashdata.org), a project of [Global Health Engineering](https://ghe.ethz.ch/) at ETH Zurich.
     washr: Package built with [washr](https://openwashdata.github.io/washr/) 1.3.2.
+redirects:
+- ["articles/Understandable or simplicty.html", "articles/Understandable or Simplicity.html"]
+- ["articles/Indicator-based surveillance commonly.html", "articles/Indicator-based surveillance.html"]
+- ["articles/Delineated geographical areas within.html", "articles/Administrative area.html"]
+- ["articles/Descriptive  cross-sectional.html", "articles/Population-based survey.html"]
+- ["articles/Government agency or institution.html", "articles/National statistics office.html"]

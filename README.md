@@ -18,6 +18,17 @@ tidy format. Access definitions by themes
 [here](https://openwashdata.github.io/glossarywho/articles/Themes.html)
 or use the search bar at the top of the page.
 
+<a href="https://openwashdata.github.io/glossarywho/term-map.html">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="man/figures/README-term-map-dark.png">
+<img src="man/figures/README-term-map-light.png" width="100%" alt="Map of the 217 terms of the WHO glossary, one square per term, grouped by thematic area. Statistical and analytical terms 58, Data source, collection, and collation 29, Data security, protection, governance and standards 28, Methods to assess data quality 28, Health Information systems 25, Indicator Terminology 17, Disaggregation of public health data/indicators 15, Monitoring and evaluation terms 8, Estimation methods 5, Quality of Care measurement 4.">
+</picture> </a>
+
+The [map on the
+website](https://openwashdata.github.io/glossarywho/term-map.html) shows
+the term and its definition when you point at a square. A click opens
+the page of the term.
+
 ## Installation
 
 You can install the development version of glossarywho from
@@ -64,7 +75,7 @@ library(glossarywho)
 ### definitions
 
 The dataset `definitions` contains data about definitions from the WHO
-glossary It has 207 observations and 2 variables
+glossary It has 217 observations and 2 variables
 
 ``` r
 definitions |> 
@@ -73,7 +84,7 @@ definitions |>
   gt::as_raw_html()
 ```
 
-<div id="cpbitriozf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="cgnazrehkd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -83,11 +94,11 @@ definitions |>
   </thead>
   <tbody class="gt_table_body" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3;">
     <tr style="border-style: none;"><td headers="Term" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Accountability</td>
-<td headers="Description" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Answerability or legal responsibility for  identifying and removing obstacles and  barriers to health  services. This should  include responding to findings from  monitoring and evaluation (1).</td></tr>
+<td headers="Description" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Answerability or legal responsibility for identifying and removing obstacles and barriers to health services. This should include responding to findings from monitoring and evaluation (1).</td></tr>
     <tr style="border-style: none;"><td headers="Term" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Accuracy</td>
-<td headers="Description" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">The degree to which a  measurement, test  or procedure correctly reflect the true  value or condition (2).</td></tr>
-    <tr style="border-style: none;"><td headers="Term" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Delineated geographical areas within</td>
-<td headers="Description" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">a particular territory created for the  purpose of  administration. For  example:  county, district, province, state, region,  subnational or national (3).</td></tr>
+<td headers="Description" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">The degree to which a measurement, test or procedure correctly reflect the true value or condition (2).</td></tr>
+    <tr style="border-style: none;"><td headers="Term" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Administrative area</td>
+<td headers="Description" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Delineated geographical areas within a particular territory created for the purpose of administration. For example: county, district, province, state, region, subnational or national (3).</td></tr>
   </tbody>
   &#10;</table>
 </div>
@@ -104,7 +115,7 @@ themes |>
   gt::as_raw_html()
 ```
 
-<div id="yldaukcfji" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="lwktjkbfcc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -113,11 +124,11 @@ themes |>
     </tr>
   </thead>
   <tbody class="gt_table_body" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3;">
-    <tr style="border-style: none;"><td headers="Thematic Area" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Data source,collection, and collation</td>
+    <tr style="border-style: none;"><td headers="Thematic Area" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Data source, collection, and collation</td>
 <td headers="Term" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Data accessibility</td></tr>
-    <tr style="border-style: none;"><td headers="Thematic Area" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Data source,collection, and collation</td>
+    <tr style="border-style: none;"><td headers="Thematic Area" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Data source, collection, and collation</td>
 <td headers="Term" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Data type</td></tr>
-    <tr style="border-style: none;"><td headers="Thematic Area" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Data source,collection, and collation</td>
+    <tr style="border-style: none;"><td headers="Thematic Area" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Data source, collection, and collation</td>
 <td headers="Term" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">Primary data</td></tr>
   </tbody>
   &#10;</table>
@@ -200,55 +211,25 @@ Description of the term
 
 ## Example
 
-``` r
-library(glossarywho)
-library(ggplot2)
-library(tidyverse)
-# Plot a bar chart of count of definitions by thematic areas 
-themes |> 
-  count(`Thematic Area`) |> 
-  ggplot2::ggplot(aes(x = fct_reorder(`Thematic Area`, n), y = n)) +
-  geom_col(fill = "skyblue") +
-  coord_flip() +
-  labs(title = "Count of definitions by thematic areas",
-       x = "Count",
-       y = "Thematic area") +
-  theme_minimal() +
-  theme(axis.text.y = element_text(size = 8)) +
-  theme(panel.grid.major.y = element_blank(),
-         panel.grid.minor.y = element_blank())
-```
-
-<img src="man/figures/README-unnamed-chunk-8-1.png" alt="" width="100%" style="display: block; margin: auto;" />
+Every term in `themes` has its definition in `definitions`, so the two
+tables can be joined. This shows three terms on the quality of care.
 
 ``` r
-# Wordcloud of most common words from definitions
-library(wordcloud)
-library(tm)
+library(dplyr)
 
-# Create a corpus
-corpus <- Corpus(VectorSource(definitions$Description))
-
-# Clean the corpus
-corpus <- tm_map(corpus, content_transformer(tolower))
-corpus <- tm_map(corpus, removePunctuation)
-corpus <- tm_map(corpus, removeNumbers)
-corpus <- tm_map(corpus, removeWords, stopwords("en"))
-corpus <- tm_map(corpus, stripWhitespace)
-
-# Create a document term matrix
-dtm <- DocumentTermMatrix(corpus)
-
-# Create a wordcloud
-wordcloud(words = names(sort(colSums(as.matrix(dtm)), decreasing = TRUE)),
-          freq = colSums(as.matrix(dtm)),
-          min.freq = 1,
-          max.words = 100,
-          random.order = FALSE,
-          colors = brewer.pal(8, "Dark2"))
+themes |>
+  filter(`Thematic Area` == "Quality of Care measurement") |>
+  left_join(definitions, by = "Term") |>
+  select(Term, Description) |>
+  head(3) |>
+  knitr::kable()
 ```
 
-<img src="man/figures/README-unnamed-chunk-9-1.png" alt="" width="100%" style="display: block; margin: auto;" />
+| Term | Description |
+|:---|:---|
+| Care cascade | A systematic framework used to track patient outcomes across the stages of care, from diagnosis to treatment and ultimately to successful outcomes. Each stage in the cascade identifies gaps in care that can prevent individuals from reaching the outcome such as receiving proper treatment or achieving disease control. The model was first developed in 1978 by Tanahasi to identify gaps and barriers in health systems performance (7,8). |
+| Outcome-adjusted coverage | The proportion of a population that benefits from an intervention after considering the quality or effectiveness of the intervention. In this measure, coverage is not just about access to services but also reflects whether the intervention had a positive health impact. It adjusts traditional intervention coverage estimates by incorporating the actual outcomes of the health services provided (8). |
+| Quality-adjusted coverage | An assessment metric that evaluates how effectively a health intervention reaches a target population and the quality of care that is provided. This measure combines intervention coverage rates with quality measures to better understand the overall impact of health programmes (8,125,126). |
 
 ## License
 
@@ -268,21 +249,21 @@ Please cite this package using:
 citation("glossarywho")
 #> To cite package 'glossarywho' in publications use:
 #> 
-#>   Dubey Y, Schöbitz L (2025). "glossarywho: WHO Glossary."
+#>   Dubey Y, Schöbitz L (2026). "glossarywho: WHO Glossary."
 #>   doi:10.5281/zenodo.14754016
 #>   <https://doi.org/10.5281/zenodo.14754016>.
 #>   <https://openwashdata.github.io/glossarywho/>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
-#>   @Misc{dubey_etall:2025,
+#>   @Misc{dubey_etall:2026,
 #>     title = {glossarywho: WHO Glossary},
 #>     author = {Yash Dubey and Lars Schöbitz},
-#>     year = {2025},
+#>     year = {2026},
 #>     doi = {10.5281/zenodo.14754016},
 #>     url = {https://openwashdata.github.io/glossarywho/},
 #>     abstract = {This package provides access to a tidy version of the WHO Glossary (https://www.who.int/publications/i/item/9789240105485) and thematic areas for each term.},
 #>     keywords = {open data,washdata,glossary,health data,health statistics,public health indicators,data governance,WHO},
-#>     version = {1.0.2},
+#>     version = {1.1.0},
 #>   }
 ```

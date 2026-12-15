@@ -5,4 +5,4 @@ output: rmarkdown::html_document
 
 # Indicator-based surveillance
 
-Routine reporting of cases of a defined list  of diseases, including notifiable disease  surveillance  systems, sentinel  surveillance,  and  laboratory-based  surveillance.
+Routine reporting of cases of a defined list of diseases, including notifiable disease surveillance systems, sentinel surveillance, and laboratory-based surveillance. Indicator-based surveillance commonly comes from health care facilities and can be regularly reported (64).

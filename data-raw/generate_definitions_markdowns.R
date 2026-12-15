@@ -18,5 +18,7 @@ output: rmarkdown::html_document
 "
   )
 
-  writeLines(content, file.path(output_dir, paste0(term, ".Rmd")))
+  # A slash cannot be part of a file name
+  file_name <- gsub("/", " or ", term, fixed = TRUE)
+  writeLines(content, file.path(output_dir, paste0(file_name, ".Rmd")))
 }

@@ -5,4 +5,4 @@ output: rmarkdown::html_document
 
 # Accuracy
 
-The degree to which a  measurement, test  or procedure correctly reflect the true  value or condition (2).
+The degree to which a measurement, test or procedure correctly reflect the true value or condition (2).

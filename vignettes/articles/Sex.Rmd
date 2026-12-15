@@ -5,4 +5,4 @@ output: rmarkdown::html_document
 
 # Sex
 
-The biological and physiological characteristics of  females, males and  intersex  persons, such as  chromosomes,  hormones and reproductive organs (68).
+The biological and physiological characteristics of females, males and intersex persons, such as chromosomes, hormones and reproductive organs (68).
